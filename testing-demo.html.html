@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IU5 – Front-End Testing Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body, input, button, h1, h2, h3, p, label, small, li {
+      font-family: "Aptos", -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", Roboto, "Helvetica Neue",
+                   Arial, sans-serif;
+    }
+
+    :root {
+      --primary: #8b1b5a;
+      --primary-dark: #6c1244;
+      --accent: #f59e0b;
+      --radius-lg: 18px;
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #fde6f3, #ffffff);
+      color: var(--text-main);
+    }
+
+    nav {
+      background: var(--primary);
+      color: white;
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .brand {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .hero-wrapper {
+      max-width: 1180px;
+      margin: 40px auto 20px;
+      padding: 0 20px;
+    }
+
+    .hero-tag {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 6px 0 10px;
+      max-width: 760px;
+    }
+
+    .sections-wrapper {
+      max-width: 1180px;
+      margin: 10px auto 40px;
+      padding: 0 20px;
+
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section,
+    .info-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #ececec;
+    }
+
+    .section {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      text-align: center; /* center all text inside cards */
+    }
+
+    .section small {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .section h2 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .form-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 10px;
+      align-items: center; /* center labels/inputs block */
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      width: 100%;
+      max-width: 340px;
+      text-align: left;  /* text left, but block centered */
+    }
+
+    input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d0d0d0;
+      font-size: 15px;
+      margin-bottom: 16px;
+      width: 100%;
+      max-width: 340px;
+      box-sizing: border-box;
+    }
+
+    .card-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      max-width: 340px;
+
+      background: var(--primary);
+      border-radius: 12px;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .result {
+      margin-top: 8px;
+      font-size: 14px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .result.ok { color: #15803d; }
+    .result.bad { color: #b91c1c; }
+
+    .info-box h3 {
+      margin-top: 0;
+      font-size: 18px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.7;
+      font-size: 14px;
+      color: var(--text-main);
+      text-align: left;
+    }
+
+    .info-list li {
+      margin-bottom: 8px;
+    }
+
+    .info-list code {
+      font-size: 13px;
+    }
+
+    .success-section {
+      max-width: 1180px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .success-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #ececec;
+    }
+
+    .success-card h2 {
+      margin-top: 0;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .success-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 4px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .sections-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .right-column {
+        order: 2;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-wrapper {
+        margin-top: 28px;
+      }
+
+      .hero-title {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="brand">IU 5 – Testing &amp; Documentation</div>
+  </nav>
+
+  <!-- HERO (full width) -->
+  <section class="hero-wrapper">
+    <div class="hero">
+      <div class="hero-tag">Front-End Web Development</div>
+      <h1 class="hero-title">Interactive Testing Playground</h1>
+      <p>Use this mini web page to explore unit testing, end-to-end testing, responsive behaviour, and accessibility concepts from IU 5.</p>
+      <p>Try different emails and passwords, simulate a login flow, and resize the window to observe the responsive navigation menu.</p>
+    </div>
+  </section>
+  
+
+  <!-- TWO COLUMNS: left register, right login + info card underneath -->
+  <section class="sections-wrapper">
+
+    <!-- REGISTER CARD (UNIT TESTING) -->
+    <div class="section">
+      <small>UNIT TESTING</small>
+      <h2>Register (Email + Password)</h2>
+      <p class="card-desc">
+        Use this form to test email format and password strength with JavaScript.
+        It is ideal for unit tests that call functions in isolation.
+      </p>
+
+      <div class="form-area">
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="text" placeholder="student@example.com">
+
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" placeholder="At least 8 characters">
+      </div>
+
+      <div class="card-bottom">
+        <button type="button" onclick="handleRegister()">Register</button>
+        <div id="registerResult" class="result"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: LOGIN CARD + INFO BOX UNDER IT -->
+    <div class="right-column">
+
+      <!-- LOGIN CARD (E2E TESTING) -->
+      <div class="section">
+        <small>END-TO-END TESTING</small>
+        <h2>Login (E2E Scenario)</h2>
+        <p class="card-desc">
+          This login form represents a full user journey for end-to-end tests.
+          Try both successful and failed logins and watch the messages below.
+        </p>
+
+        <div class="form-area">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="text" placeholder="student@example.com">
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Password123">
+        </div>
+
+        <div class="card-bottom">
+          <button type="button" onclick="handleLogin()">Login</button>
+          <div id="loginResult" class="result"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SUCCESS SCENARIO PANEL -->
+  <section id="successSection" class="success-section hidden">
+    <div class="success-card">
+      <h2 id="scenarioTitle">Scenario result</h2>
+      <p id="scenarioSummary"></p>
+      <p id="scenarioDetail"></p>
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function isEmailValid(email) {
+      return typeof email === "string" &&
+             email.includes("@") &&
+             email.includes(".");
+    }
+
+    function isPasswordStrong(password) {
+      return typeof password === "string" &&
+             password.length >= 8;
+    }
+
+    function showScenario(title, summary, detail) {
+      const section = document.getElementById("successSection");
+      document.getElementById("scenarioTitle").textContent = title;
+      document.getElementById("scenarioSummary").textContent = summary;
+      document.getElementById("scenarioDetail").textContent = detail;
+      section.classList.remove("hidden");
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleRegister() {
+      const email = document.getElementById("registerEmail").value.trim();
+      const password = document.getElementById("registerPassword").value;
+      const resultEl = document.getElementById("registerResult");
+
+      if (!isEmailValid(email)) {
+        resultEl.textContent = "Please enter a valid email address.";
+        resultEl.className = "result bad";
+        return;
+      }
+
+      if (!isPasswordStrong(password)) {
+        resultEl.textContent = "Password must be at least 8 characters long.";
+        resultEl.className = "result bad";
+        return;
+      }
+
+      resultEl.textContent =
+        "Registration successful ✔ (data is not stored – this is a demo for testing).";
+      resultEl.className = "result ok";
+
+      showScenario(
+        "Registration successful (unit testing example)",
+        "The email and password passed all validation checks.",
+        "In unit tests, you would call isEmailValid() and isPasswordStrong() with different inputs to confirm that valid data is accepted and invalid data is rejected."
+      );
+    }
+
+    function handleLogin() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const resultEl = document.getElementById("loginResult");
+
+      const validEmail = "student@example.com";
+      const validPassword = "Password123";
+
+      if (email === validEmail && password === validPassword) {
+        resultEl.textContent = "Welcome, Student ✔ You are now logged in.";
+        resultEl.className = "result ok";
+
+        showScenario(
+          "Successful login (E2E testing example)",
+          "The user entered correct credentials and reached the expected success state.",
+          "In an end-to-end Cypress test, the script would type the email and password into the Login form, click the button, and assert that this success message appears on the page."
+        );
+      } else {
+        resultEl.textContent = "Login failed ✘ Check your email or password.";
+        resultEl.className = "result bad";
+      }
+    }
+  </script>
+
+</body>
+</html>
